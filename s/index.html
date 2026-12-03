@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Music Hunter</title>
+    <!--
+      Die Seite hinter dem QR code im Teilen-Bild (D-067). Sie erscheint nur,
+      wenn Music Hunter fehlt oder der Browser den Link nicht an die App gibt
+      (Instagram). Sie zeigt KEINE Titel (D-067 Punkte 5 und 9) und liest das
+      Fragment nur im Browser: Es geht nie an GitHub (RFC 9110, 7.1).
+    -->
+    <script>
+      // Safaris App-Banner oeffnet die App mit diesem Link. Er muss beim
+      // Lesen des Kopfes schon dastehen, deshalb document.write.
+      document.write(
+        '<meta name="apple-itunes-app" content="app-id=6761389253, app-argument=' +
+          location.href.replace(/"/g, '') + '">'
+      );
+    </script>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        max-width: 26rem; margin: 0 auto; padding: 3rem 1.25rem; line-height: 1.5;
+        text-align: center;
+      }
+      h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+      p { color: #777; }
+      a.knopf {
+        display: block; margin: 0.75rem 0; padding: 0.9rem 1rem; border-radius: 0.8rem;
+        background: #c2185b; color: #fff; text-decoration: none; font-weight: 600;
+      }
+      a.leise { background: transparent; color: inherit; border: 1px solid #8884; }
+      /* !important: a.knopf setzt display:block und schlaegt [hidden] in der
+         Spezifitaet. Ohne stand der App-Store-Knopf auch auf Android da. */
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <h1>Music Hunter</h1>
+    <p>Someone shared a session with you.</p>
+
+    <a class="knopf" id="oeffnen" href="#" hidden>Open in Music Hunter</a>
+    <a class="knopf leise" id="ios" href="https://apps.apple.com/app/id6761389253">Get it on the App Store</a>
+    <a class="knopf leise" id="android" href="https://play.google.com/store/apps/details?id=com.musichunter.app">Get it on Google Play</a>
+
+    <p>Already installed? Update Music Hunter, then scan the QR code again.</p>
+
+    <script>
+      (function () {
+        var android = /Android/i.test(navigator.userAgent);
+        var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (android) document.getElementById('ios').hidden = true;
+        if (ios) document.getElementById('android').hidden = true;
+        // Android: ein Intent mit Paketname oeffnet die App auch dort, wo der
+        // Browser App Links nicht weitergibt. Nur Ziffern aus dem Fragment.
+        var ziffern = (location.hash || '').replace(/[^0-9]/g, '');
+        if (android && ziffern) {
+          var knopf = document.getElementById('oeffnen');
+          knopf.href = 'intent://adn94.github.io/s/#' + ziffern +
+            '#Intent;scheme=https;package=com.musichunter.app;end';
+          knopf.hidden = false;
+        }
+      })();
+    </script>
+  </body>
+</html>
